@@ -1,6 +1,10 @@
 libmapidb is a library access the Exchange MAPI database format.
 
+Project information:
+* Status: experimental
+* Licence: LGPLv3+
+
 For more information see:
 * [How to build from source](https://github.com/libyal/libmapidb/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSdUhXTERHR2ZweHM/)
+* [Downloads](https://github.com/libyal/libmapidb/releases)
 

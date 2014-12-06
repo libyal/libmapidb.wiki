@@ -12,14 +12,14 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSdUhXTERHR2ZweHM/) page and download the file named:
+To retrieve the source package go to the [downloads](https://github.com/libyal/libmapidb/releases) page and download the file named:
 ```
-libmapidb-alpha-<version>.tar.gz
+libmapidb-experimental-<version>.tar.gz
 ```
 
 To extract the source package run:
 ```
-tar xfv libmapidb-alpha-<version>.tar.gz
+tar xfv libmapidb-experimental-<version>.tar.gz
 ```
 
 This will create the source directory:
@@ -28,7 +28,19 @@ libmapidb-<version>
 ```
 
 ## Git
-To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize and libtoolize.
+**Note that the git repository holds the development version of the source code.**
+
+**If you are not developing it is recommended that you download a source package instead.**
+
+To retrieve the source from the git repository make sure to install:
+* git
+* aclocal
+* autoconf
+* automake
+* autopoint or gettextize
+* libtoolize
+* pkg-config
+
 
 To download and prepare the source for building run:
 ```
@@ -38,7 +50,14 @@ cd libmapidb/
 ./autogen.sh
 ```
 
-**Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
+
+### Mac OS X
+On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+Install the following packages:
+```
+sudo port install autoconf automake gettext libtool pkgconfig
+```
 
 # Using GNU Compiler Collection (GCC)
 
@@ -83,6 +102,7 @@ If you want to use Cygwin to build libmapidb make sure to have the following pac
 * libiconv
 * libtool
 * make
+* pkg-config
 
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
@@ -93,14 +113,13 @@ libmapidb/.libs/cygmapidb-0.dll
 
 ### Using the DLL
 Make sure you use define LIBMAPIDB_DLL_IMPORT before including <libmapidb.h>.
-* **TODO describe dependencies**
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* cygwin1.dll
 
 ## Mac OS X
 ### Universal binary
 With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
-
-### libtoolize
-If you find that libtoolize is missing use glibtoolize instead.
 
 #### Mac OS X 10.4
 E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
@@ -131,6 +150,9 @@ LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/Ma
 make
 make install
 ```
+
+### libtoolize
+If you find that libtoolize is missing use glibtoolize instead.
 
 ## Sun Solaris
 To build libmapidb on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are defined in the PATH environment variable.
@@ -230,7 +252,7 @@ mount C:\\MinGW /mingw
 
 To build use:
 ```
-tar xfv libmapidb-alpha-<version>.tar.gz
+tar xfv libmapidb-experimental-<version>.tar.gz
 cd libmapidb-<version>/
 CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
 make
@@ -239,7 +261,8 @@ make
 ## Using the DLL
 Make sure you use define LIBMAPIDB_DLL_IMPORT before including <libmapidb.h>.
 
-* **TODO describe dependencies**
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
 While running make I get an error similar to the following:
@@ -301,7 +324,8 @@ msbuild msvscpp\libmapidb.sln /p:Configuration=Release;Platform=Win32
 ## Using the DLL
 Make sure you use define LIBMAPIDB_DLL_IMPORT before including <libmapidb.h>.
 
-On other systems than the build system you'll also need to install the Visual Studio Redistributable package for the DLL to run.
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libmapidb with Microsoft Visual Studio
@@ -378,7 +402,7 @@ yum install rpm-build []
 
 To build:
 ```
-mv libmapidb-alpha-<version>.tar.gz libmapidb-<version>.tar.gz
+mv libmapidb-experimental-<version>.tar.gz libmapidb-<version>.tar.gz
 rpmbuild -ta libmapidb-<version>.tar.gz
 ```
 
